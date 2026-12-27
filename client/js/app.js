@@ -95,7 +95,7 @@ ${m.layers.length ? `<div class="edge">${t('outside')}</div><div id="lays">${m.l
 <h3 style="font-size:22px;margin-bottom:0">${t('palette')}</h3>${groups().map(([g, ms]) => `<h3 class="dim" style="font-weight:400;margin:14px 0 8px">${t(g)}</h3><div class="pal">${ms.map(k => `<button data-a="addLayer" data-v="${k.code}">${sw(k.code)}<span>${esc(t(k.code))}</span></button>`).join('')}</div>`).join('')}
 <details id="extras" ${openL === 'x' ? 'open' : ''}><summary>${t('extras')}</summary><div class="flds">${['ties', 'mesh', 'bear', 'lw'].map(k => num('X-' + k, m.x[k], t('x' + k), `data-x="${k}"`)).join('')}<label class="chk"><input type="checkbox" id="X-closers" data-x="closers" ${m.x.closers ? 'checked' : ''}>${esc(t('closers'))}</label></div></details>`;
 
-// тепловтрати стіни з малюнка. typing: поля не чіпаємо, міняються лише результати
+// опір теплопередачі стіни з малюнка. typing: поля не чіпаємо, міняються лише результати
 function heatBox(typing) {
   const box = $('heat'), m = chosen(); box.hidden = !m.layers.length; if (box.hidden) return;
   const h = new HeatCalculator(m.layers, lambdaOf).run(), inner = m.id === 'partition', at = S.heat.at || NORM.zones[0].id, own = at === 'own', norm = inner ? 0 : own ? S.heat.own || 0 : NORM.zones.find(z => z.id === at)?.R || 0, two = v => fmt(v, 2, 2);

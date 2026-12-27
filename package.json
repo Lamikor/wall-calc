@@ -2,7 +2,7 @@
   "name": "wall-calc-vkr",
   "version": "1.0.0",
   "private": true,
-  "description": "Вебресурс для розрахунку будівельних матеріалів і тепловтрат стін",
+  "description": "Вебресурс для розрахунку будівельних матеріалів та опору теплопередачі стін",
   "engines": { "node": ">=24" },
   "scripts": {
     "start": "node server/index.js",
