@@ -1,0 +1,13 @@
+# бібліотеки: встановлює npm install
+node_modules/
+# база з користувачами
+data/
+*.db
+*.db-shm
+*.db-wal
+# збирає npm run demo
+demo/
+# службове
+.env
+__pycache__/
+*.log
